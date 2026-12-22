@@ -270,6 +270,17 @@
   }
 
   /* ===== Responsive: 狭い画面ではサイドバーを下に回す ===== */
+  .shell {
+    --toast-bottom: 24px;
+  }
+
+  /* 中央に出す通知が保存ボタンに重なる幅では、ボタンより上に出す（下に回ったときと、横にあっても通知の端が届くとき） */
+  @media (max-width: 980px) {
+    .shell {
+      --toast-bottom: 7rem;
+    }
+  }
+
   @media (max-width: 860px) {
     .app {
       flex-direction: column-reverse;

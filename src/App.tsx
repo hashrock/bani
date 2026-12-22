@@ -206,8 +206,8 @@ function App() {
       {/* 通知は読めるだけの間だけ出して、画面を移ったあとまで残さない */}
       <Toaster
         position="bottom-center"
-        // スマホでは下端の保存ボタンを隠さない高さに出す
-        mobileOffset={{ bottom: '7rem' }}
+        offset={{ bottom: 'var(--toast-bottom)' }}
+        mobileOffset={{ bottom: 'var(--toast-bottom)' }}
         duration={5000}
         closeButton
         toastOptions={{ closeButtonAriaLabel: t.dismiss }}
