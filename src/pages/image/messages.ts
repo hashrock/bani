@@ -13,6 +13,8 @@ export const imageMessages = defineMessages({
     metadataNotice: '撮影情報などの付帯情報を含みます。保存すると取り除かれます',
     gifNotice: 'アニメーション GIF は最初のコマだけを書き出します',
 
+    noEdits: '変更なし',
+    turned: '回転・反転',
     rotateLeft: '左に 90° 回転',
     rotateRight: '右に 90° 回転',
     flipH: '左右反転',
@@ -74,6 +76,8 @@ export const imageMessages = defineMessages({
     metadataNotice: 'Contains metadata such as camera details. It is removed when you save',
     gifNotice: 'Animated GIFs are saved as their first frame only',
 
+    noEdits: 'No changes',
+    turned: 'Rotate/flip',
     rotateLeft: 'Rotate 90° left',
     rotateRight: 'Rotate 90° right',
     flipH: 'Flip horizontally',

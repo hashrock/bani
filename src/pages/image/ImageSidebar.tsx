@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FlipHorizontal2, FlipVertical2, MapPin, RotateCcw, RotateCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -138,12 +139,42 @@ export function ImageSidebar({
   const shownSize = estimate.rendered?.blob.size ?? estimate.last?.blob.size ?? null
   const background = backgroundDraft !== undefined ? backgroundDraft : recipe.background
 
+  // 画像を開いたら入力は畳む。自分で開閉したあとは、そのままにする
+  const [inputOpen, setInputOpen] = useState<boolean | null>(null)
+  const [editOpen, setEditOpen] = useState(false)
+  const inputSummary = [file?.name, info && `${info.width}×${info.height}`, info && mimeLabel(info.mime)]
+    .filter(Boolean)
+    .join('・')
+  const editSummary = [
+    (recipe.rotation !== 0 || recipe.flipH || recipe.flipV) && m.turned,
+    recipe.crop && m.cropLabel,
+    recipe.resize && m.resizeLabel,
+    Object.values(recipe.padding).some((px) => px > 0) && m.paddingLabel,
+    recipe.background !== null && m.backgroundLabel,
+  ]
+    .filter(Boolean)
+    .join('・')
+
   return (
     <aside className="sidebar">
       <SidebarHead />
 
       <div className="sidebar-scroll">
-        <Step index={1} title={t.stepInput}>
+        <Step
+          index={1}
+          title={t.stepInput}
+          fold={file ? { open: inputOpen ?? false, onOpenChange: setInputOpen, summary: inputSummary } : undefined}
+          notice={
+            <>
+              {info?.metadata.gps && (
+                <Notice icon={<MapPin className="size-3.5" />} tone="warn">
+                  {m.gpsNotice}
+                </Notice>
+              )}
+              {info?.mime === 'image/gif' && <Notice>{m.gifNotice}</Notice>}
+            </>
+          }
+        >
           {file ? (
             <div className="flex flex-col gap-2">
               <SourceName title={file.name}>{file.name}</SourceName>
@@ -158,17 +189,9 @@ export function ImageSidebar({
                   </>
                 )}
               </Facts>
-              {info?.metadata.gps ? (
-                <Notice icon={<MapPin className="size-3.5" />} tone="warn">
-                  {m.gpsNotice}
-                </Notice>
-              ) : (
-                info &&
-                (info.metadata.exif || info.metadata.xmp || info.metadata.other) && (
-                  <Notice>{m.metadataNotice}</Notice>
-                )
+              {info && !info.metadata.gps && (info.metadata.exif || info.metadata.xmp || info.metadata.other) && (
+                <Notice>{m.metadataNotice}</Notice>
               )}
-              {info?.mime === 'image/gif' && <Notice>{m.gifNotice}</Notice>}
             </div>
           ) : (
             <StepHint>{t.inputEmpty}</StepHint>
@@ -257,7 +280,12 @@ export function ImageSidebar({
           )}
         </Step>
 
-        <Step index={3} title={t.stepEdit}>
+        <Step
+          index={3}
+          title={t.stepEdit}
+          // 切り抜き中は「完了」のボタンが隠れないよう、開いたままにする
+          fold={{ open: editOpen || cropping, onOpenChange: setEditOpen, summary: editSummary || m.noEdits }}
+        >
           <div className="flex flex-wrap gap-1">
             <HistoryButtons canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo} />
             <ToolbarDivider />
