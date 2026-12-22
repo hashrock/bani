@@ -450,7 +450,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
         <SidebarHead />
 
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             {file ? (
               <div className="flex flex-col gap-2">
                 <SourceName title={file.name}>{file.name}</SourceName>
@@ -509,7 +509,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
 
           {ready && (
             <>
-              <Step index={2} title={t.stepEdit}>
+              <Step icon="edit" title={t.stepEdit}>
                 <div className="flex flex-wrap gap-1">
                   <HistoryButtons
                     canUndo={history.canUndo}
@@ -705,7 +705,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                 </div>
               </Step>
 
-              <Step index={3} title={t.stepOutput}>
+              <Step icon="output" title={t.stepOutput}>
                 <ToggleGroup
                   type="single"
                   variant="outline"
@@ -771,7 +771,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                 {formats.length < 4 && <StepHint>{m.formatUnavailable}</StepHint>}
               </Step>
 
-              <Step index={4} title={t.stepEstimate}>
+              <Step icon="estimate" title={t.stepEstimate}>
                 <EstimateBox>
                   <EstimateRow label={m.outputResolution}>
                     {plan && frameCount > 0 ? `${plan.canvasWidth}×${plan.canvasHeight}` : '—'}

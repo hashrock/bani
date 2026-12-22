@@ -49,10 +49,10 @@ interface SidebarProps {
   trim: Trim
   /** 切り抜き・回転のあとの寸法。解像度のプリセットの基準にする */
   editedSize: VideoSize | null
-  /** 入力の次に置く編集の手順。番号を受け取って描く */
-  renderEditStep?: (index: number) => ReactNode
+  /** 入力の次に置く編集の手順 */
+  editStep?: ReactNode
   /** 見込みの次に置く、ほかの書き出しの手順 */
-  renderExportStep?: (index: number) => ReactNode
+  exportStep?: ReactNode
   onFileSelect: (file: OpenedFile) => void
   onResetSettings: () => void
   previewEstimate: PreviewEstimate
@@ -75,8 +75,8 @@ export function Sidebar({
   onOutputChange,
   trim,
   editedSize,
-  renderEditStep,
-  renderExportStep,
+  editStep,
+  exportStep,
   onFileSelect,
   onResetSettings,
   previewEstimate,
@@ -94,16 +94,13 @@ export function Sidebar({
 
   const dimensions = media?.dimensions ?? null
   const trimmedDuration = trimDuration(trim)
-  // 編集の手順があればその分だけ後ろの番号をずらす
-  const outputIndex = renderEditStep ? 3 : 2
-  const estimateIndex = outputIndex + 3
 
   return (
     <aside className="sidebar">
       <SidebarHead />
 
       <div className="sidebar-scroll">
-        <Step index={1} title={t.stepInput}>
+        <Step icon="input" title={t.stepInput}>
 
           {file ? (
             <div className="flex flex-col gap-2">
@@ -153,10 +150,9 @@ export function Sidebar({
           </div>
         </Step>
 
-        {renderEditStep?.(2)}
+        {editStep}
 
         <OutputSteps
-          startIndex={outputIndex}
           settings={output}
           onSettingsChange={onOutputChange}
           dimensions={editedSize}
@@ -164,7 +160,7 @@ export function Sidebar({
           presetScope="video"
         />
 
-        <Step index={estimateIndex} title={t.stepEstimate}>
+        <Step icon="estimate" title={t.stepEstimate}>
           <EstimateBox>
             <EstimateRow label={t.estimatedSize}>
               {previewEstimate.isEstimating
@@ -196,7 +192,7 @@ export function Sidebar({
           )}
         </Step>
 
-        {renderExportStep?.(estimateIndex + 1)}
+        {exportStep}
 
         <ResetSettingsButton onClick={onResetSettings} />
       </div>

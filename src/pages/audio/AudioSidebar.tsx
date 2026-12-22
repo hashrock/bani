@@ -114,7 +114,7 @@ export function AudioSidebar({
       <SidebarHead />
 
       <div className="sidebar-scroll">
-        <Step index={1} title={t.stepInput}>
+        <Step icon="input" title={t.stepInput}>
           {file ? (
             <div className="flex flex-col gap-2">
               <SourceName title={file.name}>{file.name}</SourceName>
@@ -143,7 +143,7 @@ export function AudioSidebar({
 
         {ready && (
           <>
-            <Step index={2} title={t.stepEdit}>
+            <Step icon="edit" title={t.stepEdit}>
               <div className="flex flex-wrap items-center gap-1">
                 <HistoryButtons canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo} />
               </div>
@@ -151,7 +151,7 @@ export function AudioSidebar({
               <LinkButton onClick={() => onEdit({ type: 'reset' })}>{t.resetEdits}</LinkButton>
             </Step>
 
-            <Step index={3} title={t.stepOutput}>
+            <Step icon="output" title={t.stepOutput}>
               {/* この環境で書き出せない形式のプリセットは、画面側の usableOutput が使える形式へ戻す */}
               <PresetPicker kind="audio" scope="audio" value={output} onChange={onOutputChange} />
               <OutputControls
@@ -164,7 +164,7 @@ export function AudioSidebar({
               />
             </Step>
 
-            <Step index={4} title={t.stepEstimate}>
+            <Step icon="estimate" title={t.stepEstimate}>
               <EstimateBox>
                 <EstimateRow label={t.estimatedSize}>
                   {formatBytes(estimateRenderSize(output, effectiveRecipe(recipe), info, outputLength))}

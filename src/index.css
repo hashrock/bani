@@ -30,6 +30,7 @@
   --color-timeline: var(--timeline);
   --color-timeline-range: var(--timeline-range);
   --color-timeline-strong: var(--timeline-strong);
+  --color-step: var(--step);
   --color-selected: var(--selected);
   --color-selected-foreground: var(--selected-foreground);
   --color-timeline-track: var(--timeline-track);
@@ -75,6 +76,8 @@
   /* いま選んでいるもの。ほかの意味には使わない */
   --selected: var(--timeline-strong);
   --selected-foreground: #fff;
+  /* 手順の見出しの帯。どこからどこまでが 1 つの手順かを、文字を読まずに見つけられるようにする */
+  --step: #e4e4e4;
   --timeline-track: #ececec;
   /* ドラッグ中に受けられる場所の枠と地 */
   --drop-outline: #999;
@@ -114,6 +117,7 @@
   --timeline-strong: #a9c6f5;
   --selected: var(--timeline-strong);
   --selected-foreground: #000;
+  --step: #303030;
   --timeline-track: #2c2c2c;
   --drop-outline: #777;
   --drop-fill: #262626;

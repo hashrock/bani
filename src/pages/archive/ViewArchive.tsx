@@ -251,7 +251,7 @@ export function ViewArchive({ opened, onFiles, onCreate }: ViewArchiveProps) {
       <aside className="sidebar">
         <SidebarHead />
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             <div className="flex flex-col gap-2">
               <SourceName title={file.name}>{file.name}</SourceName>
               {info && (
@@ -292,7 +292,7 @@ export function ViewArchive({ opened, onFiles, onCreate }: ViewArchiveProps) {
           </Step>
 
           {root && (
-            <Step index={2} title={m.stepActions}>
+            <Step icon="extract" title={m.stepActions}>
               <StepHint>{canPickFolder() ? m.extractHintFolder : m.extractHintDownload}</StepHint>
               <LinkButton disabled={busy} onClick={seedNew}>
                 {m.seedNew}

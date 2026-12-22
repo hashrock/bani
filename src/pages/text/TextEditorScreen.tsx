@@ -412,7 +412,7 @@ export function TextEditorScreen({ initial, isDragging, onFiles, onNew, onDirtyC
         <SidebarHead />
 
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-1.5">
                 {modified && (
@@ -447,7 +447,7 @@ export function TextEditorScreen({ initial, isDragging, onFiles, onNew, onDirtyC
             </div>
           </Step>
 
-          <Step index={2} title={m.stepView}>
+          <Step icon="view" title={m.stepView}>
             <Field label={m.language}>
               <Choice
                 value={language}
@@ -467,7 +467,7 @@ export function TextEditorScreen({ initial, isDragging, onFiles, onNew, onDirtyC
             )}
           </Step>
 
-          <Step index={3} title={t.stepEdit}>
+          <Step icon="edit" title={t.stepEdit}>
             {language === 'json' && (
               <div className="flex flex-col gap-2 rounded-md bg-muted px-3 py-2.5">
                 <Field label={m.jsonIndent}>
@@ -555,7 +555,7 @@ export function TextEditorScreen({ initial, isDragging, onFiles, onNew, onDirtyC
             </div>
           </Step>
 
-          <Step index={4} title={t.stepOutput}>
+          <Step icon="output" title={t.stepOutput}>
             {base.subtitle && subtitleTarget && (
               <>
                 <Field label={m.subtitleFormat}>
@@ -652,7 +652,7 @@ export function TextEditorScreen({ initial, isDragging, onFiles, onNew, onDirtyC
           </Step>
 
           {/* 別の書き出しは出力の手順の後ろ（ROADMAP.md「共通の操作モデル」の画面の配置） */}
-          {isSvg && <SvgExportStep index={5} source={snapshot} getText={getText} name={suggestedName} />}
+          {isSvg && <SvgExportStep source={snapshot} getText={getText} name={suggestedName} />}
         </div>
 
         <div className="sidebar-footer">

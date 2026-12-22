@@ -65,8 +65,6 @@ function FieldHead({ label, value }: { label: string; value: string | number }) 
 }
 
 interface OutputStepsProps {
-  /** 最初の手順に振る番号 */
-  startIndex: number
   settings: VideoOutput
   onSettingsChange: (settings: VideoOutput) => void
   /**
@@ -81,7 +79,6 @@ interface OutputStepsProps {
 
 /** 出力形式 → 画質（GIF ならフレームレート） → 解像度 の手順。単体編集と一括変換で共有する */
 export function OutputSteps({
-  startIndex,
   settings,
   onSettingsChange,
   dimensions,
@@ -97,7 +94,7 @@ export function OutputSteps({
 
   return (
     <>
-      <Step index={startIndex} title={t.stepFormat}>
+      <Step icon="output" title={t.stepFormat}>
         <PresetPicker
           kind="video"
           scope={presetScope}
@@ -136,7 +133,7 @@ export function OutputSteps({
         {currentFormat && <StepHint>{t[currentFormat.hint]}</StepHint>}
       </Step>
 
-      <Step index={startIndex + 1} title={settings.format === 'gif' ? t.stepFps : t.stepQuality}>
+      <Step icon={settings.format === 'gif' ? 'fps' : 'quality'} title={settings.format === 'gif' ? t.stepFps : t.stepQuality}>
         {settings.format === 'gif' ? (
           <div className="flex flex-col gap-2">
             <FieldHead label={t.fpsLabel} value={settings.fps ?? DEFAULT_GIF_FPS} />
@@ -179,7 +176,7 @@ export function OutputSteps({
         )}
       </Step>
 
-      <Step index={startIndex + 2} title={t.stepResolution}>
+      <Step icon="size" title={t.stepResolution}>
         {dimensions && (
           <div className="flex flex-wrap gap-1.5">
             <PresetChip

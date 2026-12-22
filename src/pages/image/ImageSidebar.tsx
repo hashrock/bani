@@ -161,7 +161,7 @@ export function ImageSidebar({
 
       <div className="sidebar-scroll">
         <Step
-          index={1}
+          icon="input"
           title={t.stepInput}
           fold={file ? { open: inputOpen ?? false, onOpenChange: setInputOpen, summary: inputSummary } : undefined}
           notice={
@@ -208,7 +208,7 @@ export function ImageSidebar({
           </div>
         </Step>
 
-        <Step index={2} title={t.stepOutput}>
+        <Step icon="output" title={t.stepOutput}>
           <PresetPicker kind="image" scope="image" value={output} onChange={onOutputChange} />
           <ToggleGroup
             type="single"
@@ -281,7 +281,7 @@ export function ImageSidebar({
         </Step>
 
         <Step
-          index={3}
+          icon="edit"
           title={t.stepEdit}
           // 切り抜き中は「完了」のボタンが隠れないよう、開いたままにする
           fold={{ open: editOpen || cropping, onOpenChange: setEditOpen, summary: editSummary || m.noEdits }}
@@ -436,7 +436,7 @@ export function ImageSidebar({
           </div>
         </Step>
 
-        <Step index={4} title={t.stepEstimate}>
+        <Step icon="estimate" title={t.stepEstimate}>
           <EstimateBox>
             <EstimateRow label={m.outputResolution}>{size ? `${size.width}×${size.height}` : '—'}</EstimateRow>
             <EstimateRow label={t.estimatedSize}>

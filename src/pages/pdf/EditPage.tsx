@@ -610,7 +610,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
         <SidebarHead />
 
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             {file ? (
               <div className="flex flex-col gap-2">
                 <SourceName title={file.name}>{file.name}</SourceName>
@@ -648,7 +648,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
 
           {ready && (
             <>
-              <Step index={2} title={t.stepEdit}>
+              <Step icon="edit" title={t.stepEdit}>
                 <div className="flex flex-wrap gap-1">
                   <HistoryButtons
                     canUndo={history.canUndo}
@@ -718,7 +718,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                 opening={busy === 'opening'}
                 onOpenInImage={() => void openInImage()}
               />
-              <Step index={5} title={m.stepSplit}>
+              <Step icon="split" title={m.stepSplit}>
                 <ToggleGroup
                   type="single"
                   variant="outline"

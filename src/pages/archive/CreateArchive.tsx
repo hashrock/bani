@@ -257,7 +257,7 @@ export function CreateArchive({ seed, onFiles, onDirtyChange, resumed }: CreateA
       <aside className="sidebar">
         <SidebarHead />
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             <label className="flex flex-col gap-1 text-xs text-muted-foreground">
               {m.nameLabel}
               <div className="flex items-center gap-1.5">
@@ -295,7 +295,7 @@ export function CreateArchive({ seed, onFiles, onDirtyChange, resumed }: CreateA
             </LinkButton>
           </Step>
 
-          <Step index={2} title={t.stepEdit}>
+          <Step icon="edit" title={t.stepEdit}>
             <div className="flex flex-wrap gap-1">
               <HistoryButtons
                 canUndo={history.canUndo}
@@ -336,7 +336,7 @@ export function CreateArchive({ seed, onFiles, onDirtyChange, resumed }: CreateA
             </div>
           </Step>
 
-          <Step index={3} title={t.stepOutput}>
+          <Step icon="output" title={t.stepOutput}>
             <ToggleGroup
               type="single"
               variant="outline"

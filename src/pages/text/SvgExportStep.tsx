@@ -47,7 +47,6 @@ const BACKGROUNDS = { none: null, white: '#ffffff', black: '#000000' } as const
 type BackgroundChoice = keyof typeof BACKGROUNDS | 'custom'
 
 interface SvgExportStepProps {
-  index: number
   /** 下見に使う本文（打つ手が止まってからの最新） */
   source: string
   /** 書き出すときの本文。エディタのいまの中身を読む */
@@ -60,7 +59,7 @@ interface SvgExportStepProps {
  * SVG の文書を PNG / JPEG / WebP として書き出す、テキストの画面の別の書き出し。
  * 描く前に外部への参照とスクリプトを取り除く（src/media/image/svg.ts）。保存は共通の保存（src/core/save.ts）を使う。
  */
-export function SvgExportStep({ index, source, getText, name }: SvgExportStepProps) {
+export function SvgExportStep({ source, getText, name }: SvgExportStepProps) {
   const { t } = useI18n()
   const m = useLocalMessages(textMessages)
   const [settings, setSettings] = usePersistentState<SvgExportSettings>('text.svgExport', DEFAULT_SVG_EXPORT)
@@ -161,7 +160,7 @@ export function SvgExportStep({ index, source, getText, name }: SvgExportStepPro
   const disabled = busy || !parsed.ok || tooLarge
 
   return (
-    <Step index={index} title={m.svgExport}>
+    <Step icon="export" title={m.svgExport}>
       <div className="flex min-h-24 items-center justify-center rounded-md bg-muted p-2">
         {parsed.ok && !previewFailed ? (
           <canvas ref={canvasRef} aria-label={m.svgPreview} style={previewBackground} className="max-w-full" />

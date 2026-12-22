@@ -189,7 +189,7 @@ export function OutputSteps({
 
   return (
     <>
-      <Step index={3} title={t.stepOutput}>
+      <Step icon="output" title={t.stepOutput}>
         <Choice<PdfOutputKind>
           value={kind}
           label={m.outputKind}
@@ -335,7 +335,7 @@ export function OutputSteps({
         )}
       </Step>
 
-      <Step index={4} title={t.stepEstimate}>
+      <Step icon="estimate" title={t.stepEstimate}>
         {pageCount === 0 ? (
           <p className="text-[11px] leading-normal text-destructive">{m.outputEmpty}</p>
         ) : kind === 'pdf' ? (

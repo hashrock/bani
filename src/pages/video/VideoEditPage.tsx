@@ -166,9 +166,8 @@ export function VideoEditPage({ opened, isDragging, onFiles, onReopen, onDirtyCh
         // 見込みと目標サイズは書き出す長さで考えるので、速さで縮めた区間を渡す
         trim={{ start: 0, end: outputDuration(recipe) }}
         editedSize={size}
-        renderEditStep={(index) => (
+        editStep={
           <EditStep
-            index={index}
             info={media}
             state={edits}
             cropping={cropping}
@@ -180,10 +179,10 @@ export function VideoEditPage({ opened, isDragging, onFiles, onReopen, onDirtyCh
             onAddSubtitles={() => void pickSubtitles()}
             videoRef={videoRef}
           />
-        )}
-        renderExportStep={(index) =>
+        }
+        exportStep={
           file && (
-            <ExportStep index={index} file={file} info={media} recipe={committed} videoRef={videoRef} />
+            <ExportStep file={file} info={media} recipe={committed} videoRef={videoRef} />
           )
         }
         onFileSelect={(selected) => onFiles([selected])}
