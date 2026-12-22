@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 
 /** テキスト画面だけで使う小さな部品。共通の部品は src/components/SidebarParts.tsx にある */
@@ -92,7 +92,7 @@ export function Segmented<T extends string>({
           key={option.value}
           value={option.value}
           title={option.title}
-          className={cn('h-7 min-w-0 flex-1 px-2 text-[11px]', solidOnClass)}
+          className={cn('h-7 min-w-0 flex-1 px-2 text-[11px]', selectedOnClass)}
         >
           {option.label}
         </ToggleGroupItem>

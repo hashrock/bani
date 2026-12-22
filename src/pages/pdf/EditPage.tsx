@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { useReportUnsaved } from '../../app/leaveGuard'
 import { useLocalDrop } from '../../app/useLocalDrop'
@@ -730,10 +730,10 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                   }}
                   aria-label={m.splitMode}
                 >
-                  <ToggleGroupItem value="ranges" className={cn('h-7 px-2.5 text-xs', solidOnClass)}>
+                  <ToggleGroupItem value="ranges" className={cn('h-7 px-2.5 text-xs', selectedOnClass)}>
                     {m.splitByRanges}
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="each" className={cn('h-7 px-2.5 text-xs', solidOnClass)}>
+                  <ToggleGroupItem value="each" className={cn('h-7 px-2.5 text-xs', selectedOnClass)}>
                     {m.splitEachPage}
                   </ToggleGroupItem>
                 </ToggleGroup>

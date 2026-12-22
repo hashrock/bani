@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Progress } from '@/components/ui/progress'
 import { Switch } from '@/components/ui/switch'
 import { Toggle } from '@/components/ui/toggle'
+import { selectedClass, selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { modKey } from '../core/useHotkey'
 import { useI18n } from '../i18n/context'
@@ -104,7 +105,7 @@ export function IconToggle({
     <Toggle
       variant="outline"
       size="sm"
-      className="size-7 min-w-7 px-0"
+      className={cn('size-7 min-w-7 px-0', selectedOnClass)}
       pressed={pressed}
       onPressedChange={onPressedChange}
       disabled={disabled}
@@ -164,9 +165,9 @@ export function Chip({
 }) {
   return (
     <Button
-      variant={active ? 'default' : 'outline'}
+      variant="outline"
       size="xs"
-      className="gap-1 rounded-full px-2.5 text-[11px]"
+      className={cn('gap-1 rounded-full px-2.5 text-[11px]', active && selectedClass)}
       aria-pressed={active}
       disabled={disabled}
       title={title}

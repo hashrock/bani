@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
+import { selectedClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { SidebarHead } from '../../components/BrandMark'
 import { PresetPicker } from '../../components/PresetPicker'
@@ -351,10 +352,10 @@ function OutputControls({
               key={format}
               role="radio"
               aria-checked={active}
-              variant={active ? 'default' : 'outline'}
+              variant="outline"
               size="sm"
               disabled={!available}
-              className="h-8 justify-between px-2.5 text-xs"
+              className={cn('h-8 justify-between px-2.5 text-xs', active && selectedClass)}
               title={supported === null ? m.formatChecking : available ? undefined : m.formatUnavailable}
               onClick={() => onOutputChange(next)}
             >

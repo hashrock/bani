@@ -30,6 +30,8 @@
   --color-timeline: var(--timeline);
   --color-timeline-range: var(--timeline-range);
   --color-timeline-strong: var(--timeline-strong);
+  --color-selected: var(--selected);
+  --color-selected-foreground: var(--selected-foreground);
   --color-timeline-track: var(--timeline-track);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -70,6 +72,9 @@
   --timeline-range: #d7e3f5;
   /* つまみの縁の強調・音声の再生位置 */
   --timeline-strong: #1b4f9c;
+  /* いま選んでいるもの。ほかの意味には使わない */
+  --selected: var(--timeline-strong);
+  --selected-foreground: #fff;
   --timeline-track: #ececec;
   /* ドラッグ中に受けられる場所の枠と地 */
   --drop-outline: #999;
@@ -107,6 +112,8 @@
   --timeline: #6f9be0;
   --timeline-range: #22344f;
   --timeline-strong: #a9c6f5;
+  --selected: var(--timeline-strong);
+  --selected-foreground: #000;
   --timeline-track: #2c2c2c;
   --drop-outline: #777;
   --drop-fill: #262626;

@@ -2,7 +2,7 @@ import { FlipHorizontal2, FlipVertical2, MapPin, RotateCcw, RotateCw } from 'luc
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { SidebarHead } from '../../components/BrandMark'
 import { CompatibilityList } from '../../components/CompatibilityList'
@@ -199,7 +199,7 @@ export function ImageSidebar({
             }}
           >
             {formats.map((f) => (
-              <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', solidOnClass)}>
+              <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', selectedOnClass)}>
                 {FORMAT_LABEL[f]}
               </ToggleGroupItem>
             ))}

@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { PresetPicker } from '../../components/PresetPicker'
 import { LinkButton } from '../../components/SidebarParts'
@@ -61,7 +61,7 @@ function Choices<T extends string>({
           value={option.value}
           size="sm"
           disabled={disabled.includes(option.value)}
-          className={cn(wrap ? 'px-2 text-xs' : 'flex-1 text-xs', solidOnClass)}
+          className={cn(wrap ? 'px-2 text-xs' : 'flex-1 text-xs', selectedOnClass)}
         >
           {option.label}
         </ToggleGroupItem>

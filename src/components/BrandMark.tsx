@@ -8,7 +8,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { confirmLeave } from '../app/leaveGuard'
 import { shellMessages } from '../app/messages'
@@ -62,7 +61,8 @@ export function LangSwitch({ className }: { className?: string }) {
           aria-label={t.langLabel[value]}
           className={cn(
             'h-6 min-w-0 px-2 text-[10px] font-semibold tracking-[0.3px] text-muted-foreground',
-            solidOnClass
+            // 作業中に見るものではないので、選択中の青は使わない
+            'data-[state=on]:bg-muted-foreground data-[state=on]:text-background data-[state=on]:hover:bg-muted-foreground data-[state=on]:hover:text-background'
           )}
         >
           {value.toUpperCase()}

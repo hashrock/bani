@@ -2,6 +2,8 @@ import type { RefObject } from 'react'
 import { CropIcon, FlipHorizontal2Icon, FlipVertical2Icon, RotateCcwIcon, RotateCwIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
+import { selectedOnClass } from '@/lib/styles'
+import { cn } from '@/lib/utils'
 import {
   HistoryButtons,
   IconButton,
@@ -93,7 +95,7 @@ export function EditStep({
         <Toggle
           variant="outline"
           size="sm"
-          className="h-7 px-2 text-xs"
+          className={cn('h-7 px-2 text-xs', selectedOnClass)}
           pressed={cropping}
           onPressedChange={onCroppingChange}
           disabled={disabled || !hasVideo}

@@ -298,7 +298,7 @@ const PageCell = memo(function PageCell({
       className={cn(
         'relative flex cursor-default flex-col items-center gap-1.5 rounded-md p-2 outline-none select-none',
         'focus-visible:ring-3 focus-visible:ring-ring/50',
-        selected ? 'bg-primary/10 ring-2 ring-primary' : 'hover:bg-background/60',
+        selected ? 'bg-selected/10 ring-2 ring-selected' : 'hover:bg-background/60',
         moving && 'opacity-40'
       )}
     >

@@ -18,7 +18,7 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { useReportUnsaved } from '../../app/leaveGuard'
 import { useLocalDrop } from '../../app/useLocalDrop'
@@ -717,7 +717,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                   }}
                 >
                   {formats.map((f) => (
-                    <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', solidOnClass)}>
+                    <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', selectedOnClass)}>
                       {FORMAT_LABEL[f]}
                     </ToggleGroupItem>
                   ))}
@@ -930,7 +930,7 @@ function OptionGroup<T extends string>({
         aria-label={label}
       >
         {options.map((option) => (
-          <ToggleGroupItem key={option.value} value={option.value} className={cn('h-7 flex-1 px-2 text-xs', solidOnClass)}>
+          <ToggleGroupItem key={option.value} value={option.value} className={cn('h-7 flex-1 px-2 text-xs', selectedOnClass)}>
             {option.label}
           </ToggleGroupItem>
         ))}

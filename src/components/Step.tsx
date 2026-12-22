@@ -13,7 +13,7 @@ export function Step({
   return (
     <section className="border-b border-secondary px-4 py-3.5">
       <h2 className="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-        <span className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-primary text-[11px] text-primary-foreground">
+        <span className="shrink-0 text-[11px] tabular-nums">
           {index}
         </span>
         {title}

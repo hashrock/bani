@@ -204,7 +204,7 @@ export function Sidebar({
       {/* 動画は書き出しに時間がかかるので、変換して結果を確かめてから保存する（保存だけ押せば変換もする） */}
       <SidebarFooter progress={converting ? progress : null} onCancel={onCancel}>
         <Button
-          variant={hasResult && !stale ? 'outline' : 'default'}
+          variant="outline"
           className="w-full"
           onClick={onConvert}
           disabled={!file}

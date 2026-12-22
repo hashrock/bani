@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedClass, selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import type { Messages } from '../i18n/messages'
 import { useI18n } from '../i18n/context'
@@ -127,7 +127,7 @@ export function OutputSteps({
               key={format.value}
               value={format.value}
               size="sm"
-              className={cn('flex-1 text-xs', solidOnClass)}
+              className={cn('flex-1 text-xs', selectedOnClass)}
             >
               {format.label}
             </ToggleGroupItem>
@@ -237,9 +237,9 @@ function PresetChip({
 }) {
   return (
     <Button
-      variant={active ? 'default' : 'outline'}
+      variant="outline"
       size="xs"
-      className="rounded-full px-2.5 text-[11px]"
+      className={cn('rounded-full px-2.5 text-[11px]', active && selectedClass)}
       aria-pressed={active}
       onClick={onClick}
     >

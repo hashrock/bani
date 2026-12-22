@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { useReportUnsaved } from '../../app/leaveGuard'
 import { useLocalDrop } from '../../app/useLocalDrop'
@@ -348,7 +348,7 @@ export function CreateArchive({ seed, onFiles, onDirtyChange, resumed }: CreateA
               }}
             >
               {(['zip', 'tar.gz'] as const).map((value) => (
-                <ToggleGroupItem key={value} value={value} size="sm" className={cn('flex-1 text-xs', solidOnClass)}>
+                <ToggleGroupItem key={value} value={value} size="sm" className={cn('flex-1 text-xs', selectedOnClass)}>
                   {value === 'zip' ? 'ZIP' : 'tar.gz'}
                 </ToggleGroupItem>
               ))}

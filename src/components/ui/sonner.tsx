@@ -24,12 +24,12 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
           <Loader2Icon className="size-4 animate-spin" />
         ),
       }}
-      // 白い画面の上で埋もれないよう、通知はアクセント色（黒地）で反転させる
+      // 黒い塗りは次に押すもの（保存）のために空けておく。通知は枠と影で浮かせ、失敗だけ赤で強める
       style={
         {
-          "--normal-bg": "var(--primary)",
-          "--normal-text": "var(--primary-foreground)",
-          "--normal-border": "var(--primary)",
+          "--normal-bg": "var(--popover)",
+          "--normal-text": "var(--popover-foreground)",
+          "--normal-border": "var(--input)",
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }
@@ -38,6 +38,7 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
         ...toastOptions,
         classNames: {
           toast: "cn-toast",
+          error: "border-destructive! text-destructive!",
           ...toastOptions?.classNames,
         },
       }}
