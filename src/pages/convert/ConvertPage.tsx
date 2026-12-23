@@ -38,9 +38,6 @@ interface ConvertPageProps {
   isDragging: boolean
 }
 
-/** 種類ごとに手順がいくつあるか。サイドバーの手順番号を通しで振るのに使う */
-const STEP_COUNT: Record<ConvertKind, number> = { video: 3, audio: 2, image: 3, text: 3 }
-
 /**
  * 種類の混ざった複数のファイルを、種類ごとの出力設定でまとめて書き出す画面。
  * 編集はせず、常に全体を変換する。保存はフォルダへ書き込むか、1 つの ZIP にまとめるか、1 つずつダウンロード。
@@ -101,12 +98,6 @@ export function ConvertPage({ incoming, isDragging }: ConvertPageProps) {
   )
   const countOf = (kind: ConvertKind) => batch.entries.filter((entry) => entry.kind === kind).length
 
-  // 手順の番号は入力を 1 として、表示している種類の手順を通しで振る
-  const groups = presentKinds.map((kind, i) => ({
-    kind,
-    startIndex: 2 + presentKinds.slice(0, i).reduce((sum, k) => sum + STEP_COUNT[k], 0),
-  }))
-
   const resetAll = () => {
     setVideo(DEFAULT_CONVERT_SETTINGS.video)
     setAudio(DEFAULT_CONVERT_SETTINGS.audio)
@@ -129,7 +120,7 @@ export function ConvertPage({ incoming, isDragging }: ConvertPageProps) {
         <SidebarHead />
 
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             {count > 0 ? (
               <SourceName>{m.queued(count)}</SourceName>
             ) : (
@@ -168,13 +159,12 @@ export function ConvertPage({ incoming, isDragging }: ConvertPageProps) {
             )}
           </Step>
 
-          {groups.map(({ kind, startIndex }) => {
+          {presentKinds.map((kind) => {
             return (
               <div key={kind} role="group" aria-label={t.kindLabel[kind]}>
                 <GroupHead>{m.groupTitle(t.kindLabel[kind], countOf(kind))}</GroupHead>
                 {kind === 'video' && (
                   <OutputSteps
-                    startIndex={startIndex}
                     settings={video}
                     onSettingsChange={setVideo}
                     dimensions={null}
@@ -182,18 +172,17 @@ export function ConvertPage({ incoming, isDragging }: ConvertPageProps) {
                   />
                 )}
                 {kind === 'audio' && (
-                  <AudioSteps startIndex={startIndex} output={audio} onChange={setAudio} />
+                  <AudioSteps output={audio} onChange={setAudio} />
                 )}
                 {kind === 'image' && (
                   <ImageSteps
-                    startIndex={startIndex}
                     value={image}
                     onChange={setImage}
                     hasSvg={batch.entries.some((entry) => entry.kind === 'image' && isSvgFile(entry.file))}
                   />
                 )}
                 {kind === 'text' && (
-                  <TextSteps startIndex={startIndex} value={text} onChange={setText} />
+                  <TextSteps value={text} onChange={setText} />
                 )}
               </div>
             )
@@ -248,8 +237,6 @@ export function ConvertPage({ incoming, isDragging }: ConvertPageProps) {
 /** サイドバーで種類ごとの設定を区切る見出し */
 function GroupHead({ children }: { children: ReactNode }) {
   return (
-    <h2 className="border-b border-secondary bg-muted/50 px-4 py-2 text-xs font-semibold">
-      {children}
-    </h2>
+    <h2 className="px-4 pt-4 pb-2 text-sm font-semibold">{children}</h2>
   )
 }

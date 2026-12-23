@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { FlipHorizontal2, FlipVertical2, MapPin, RotateCcw, RotateCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { SidebarHead } from '../../components/BrandMark'
 import { CompatibilityList } from '../../components/CompatibilityList'
@@ -98,7 +99,7 @@ interface ImageSidebarProps {
   onRedo: () => void
 }
 
-/** 画像の手順（入力 → 編集 → 出力 → 見込み）を上から並べたパネル。保存は下端に固定する */
+/** 画像の手順（入力 → 出力 → 編集 → 見込み）を上から並べたパネル。保存は下端に固定する */
 export function ImageSidebar({
   file,
   info,
@@ -138,12 +139,42 @@ export function ImageSidebar({
   const shownSize = estimate.rendered?.blob.size ?? estimate.last?.blob.size ?? null
   const background = backgroundDraft !== undefined ? backgroundDraft : recipe.background
 
+  // 画像を開いたら入力は畳む。自分で開閉したあとは、そのままにする
+  const [inputOpen, setInputOpen] = useState<boolean | null>(null)
+  const [editOpen, setEditOpen] = useState(false)
+  const inputSummary = [file?.name, info && `${info.width}×${info.height}`, info && mimeLabel(info.mime)]
+    .filter(Boolean)
+    .join('・')
+  const editSummary = [
+    (recipe.rotation !== 0 || recipe.flipH || recipe.flipV) && m.turned,
+    recipe.crop && m.cropLabel,
+    recipe.resize && m.resizeLabel,
+    Object.values(recipe.padding).some((px) => px > 0) && m.paddingLabel,
+    recipe.background !== null && m.backgroundLabel,
+  ]
+    .filter(Boolean)
+    .join('・')
+
   return (
     <aside className="sidebar">
       <SidebarHead />
 
       <div className="sidebar-scroll">
-        <Step index={1} title={t.stepInput}>
+        <Step
+          icon="input"
+          title={t.stepInput}
+          fold={file ? { open: inputOpen ?? false, onOpenChange: setInputOpen, summary: inputSummary } : undefined}
+          notice={
+            <>
+              {info?.metadata.gps && (
+                <Notice icon={<MapPin className="size-3.5" />} tone="warn">
+                  {m.gpsNotice}
+                </Notice>
+              )}
+              {info?.mime === 'image/gif' && <Notice>{m.gifNotice}</Notice>}
+            </>
+          }
+        >
           {file ? (
             <div className="flex flex-col gap-2">
               <SourceName title={file.name}>{file.name}</SourceName>
@@ -158,17 +189,9 @@ export function ImageSidebar({
                   </>
                 )}
               </Facts>
-              {info?.metadata.gps ? (
-                <Notice icon={<MapPin className="size-3.5" />} tone="warn">
-                  {m.gpsNotice}
-                </Notice>
-              ) : (
-                info &&
-                (info.metadata.exif || info.metadata.xmp || info.metadata.other) && (
-                  <Notice>{m.metadataNotice}</Notice>
-                )
+              {info && !info.metadata.gps && (info.metadata.exif || info.metadata.xmp || info.metadata.other) && (
+                <Notice>{m.metadataNotice}</Notice>
               )}
-              {info?.mime === 'image/gif' && <Notice>{m.gifNotice}</Notice>}
             </div>
           ) : (
             <StepHint>{t.inputEmpty}</StepHint>
@@ -185,7 +208,84 @@ export function ImageSidebar({
           </div>
         </Step>
 
-        <Step index={2} title={t.stepEdit}>
+        <Step icon="output" title={t.stepOutput}>
+          <PresetPicker kind="image" scope="image" value={output} onChange={onOutputChange} />
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            spacing={0}
+            className="w-full"
+            value={output.format}
+            onValueChange={(value) => {
+              // 押し直しで選択が外れないよう、空の値は無視する
+              if (value) onOutputChange({ ...output, format: value as ImageFormat })
+            }}
+          >
+            {formats.map((f) => (
+              <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', selectedOnClass)}>
+                {FORMAT_LABEL[f]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <StepHint>{m.formatHint[output.format]}</StepHint>
+
+          {format.lossy ? (
+            <>
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>{m.qualityLabel}</span>
+                  <span className="font-semibold text-foreground">{output.quality}</span>
+                </div>
+                <Slider
+                  min={1}
+                  max={100}
+                  value={[output.quality]}
+                  onValueChange={([quality]) => onOutputChange({ ...output, quality })}
+                  aria-label={m.qualityLabel}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <FieldLabel>{m.targetLabel}</FieldLabel>
+                <div className="flex flex-wrap gap-1.5">
+                  <Chip active={output.targetBytes === null} onClick={() => onOutputChange({ ...output, targetBytes: null })}>
+                    {m.targetNone}
+                  </Chip>
+                  {TARGET_PRESETS.map((bytes) => (
+                    <Chip
+                      key={bytes}
+                      active={output.targetBytes === bytes}
+                      onClick={() => onOutputChange({ ...output, targetBytes: bytes })}
+                    >
+                      {formatBytes(bytes)}
+                    </Chip>
+                  ))}
+                </div>
+                <div className="flex items-end">
+                  <NumberField
+                    id="image-target"
+                    label={m.targetCustom}
+                    value={output.targetBytes === null ? null : Math.round(output.targetBytes / KB)}
+                    min={1}
+                    onCommit={(kb) =>
+                      onOutputChange({ ...output, targetBytes: kb === null || kb <= 0 ? null : Math.round(kb * KB) })
+                    }
+                  />
+                </div>
+                <StepHint>{m.targetHint}</StepHint>
+              </div>
+            </>
+          ) : (
+            <StepHint>{m.qualityLossless}</StepHint>
+          )}
+        </Step>
+
+        <Step
+          icon="edit"
+          title={t.stepEdit}
+          // 切り抜き中は「完了」のボタンが隠れないよう、開いたままにする
+          fold={{ open: editOpen || cropping, onOpenChange: setEditOpen, summary: editSummary || m.noEdits }}
+        >
           <div className="flex flex-wrap gap-1">
             <HistoryButtons canUndo={canUndo} canRedo={canRedo} onUndo={onUndo} onRedo={onRedo} />
             <ToolbarDivider />
@@ -336,79 +436,7 @@ export function ImageSidebar({
           </div>
         </Step>
 
-        <Step index={3} title={t.stepOutput}>
-          <PresetPicker kind="image" scope="image" value={output} onChange={onOutputChange} />
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            spacing={0}
-            className="w-full"
-            value={output.format}
-            onValueChange={(value) => {
-              // 押し直しで選択が外れないよう、空の値は無視する
-              if (value) onOutputChange({ ...output, format: value as ImageFormat })
-            }}
-          >
-            {formats.map((f) => (
-              <ToggleGroupItem key={f} value={f} size="sm" className={cn('flex-1 text-xs', solidOnClass)}>
-                {FORMAT_LABEL[f]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-          <StepHint>{m.formatHint[output.format]}</StepHint>
-
-          {format.lossy ? (
-            <>
-              <div className="flex flex-col gap-2">
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>{m.qualityLabel}</span>
-                  <span className="font-semibold text-foreground">{output.quality}</span>
-                </div>
-                <Slider
-                  min={1}
-                  max={100}
-                  value={[output.quality]}
-                  onValueChange={([quality]) => onOutputChange({ ...output, quality })}
-                  aria-label={m.qualityLabel}
-                />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <FieldLabel>{m.targetLabel}</FieldLabel>
-                <div className="flex flex-wrap gap-1.5">
-                  <Chip active={output.targetBytes === null} onClick={() => onOutputChange({ ...output, targetBytes: null })}>
-                    {m.targetNone}
-                  </Chip>
-                  {TARGET_PRESETS.map((bytes) => (
-                    <Chip
-                      key={bytes}
-                      active={output.targetBytes === bytes}
-                      onClick={() => onOutputChange({ ...output, targetBytes: bytes })}
-                    >
-                      {formatBytes(bytes)}
-                    </Chip>
-                  ))}
-                </div>
-                <div className="flex items-end">
-                  <NumberField
-                    id="image-target"
-                    label={m.targetCustom}
-                    value={output.targetBytes === null ? null : Math.round(output.targetBytes / KB)}
-                    min={1}
-                    onCommit={(kb) =>
-                      onOutputChange({ ...output, targetBytes: kb === null || kb <= 0 ? null : Math.round(kb * KB) })
-                    }
-                  />
-                </div>
-                <StepHint>{m.targetHint}</StepHint>
-              </div>
-            </>
-          ) : (
-            <StepHint>{m.qualityLossless}</StepHint>
-          )}
-        </Step>
-
-        <Step index={4} title={t.stepEstimate}>
+        <Step icon="estimate" title={t.stepEstimate}>
           <EstimateBox>
             <EstimateRow label={m.outputResolution}>{size ? `${size.width}×${size.height}` : '—'}</EstimateRow>
             <EstimateRow label={t.estimatedSize}>

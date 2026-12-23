@@ -1,6 +1,10 @@
 /**
- * ToggleGroup の選択中の項目をアクセント色（黒地）で塗る。
- * shadcn/ui の既定は薄いグレーで、選択中かどうかが読み取りにくいので上書きする
+ * 選択中の見た目（青の塗り）。
+ * 黒い塗り（bg-primary）は保存・変換など次に押すものだけに使い、選択中には使わない
  */
-export const solidOnClass =
-  'data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground'
+export const selectedClass =
+  'border-selected bg-selected text-selected-foreground hover:bg-selected hover:text-selected-foreground dark:border-selected dark:bg-selected dark:hover:bg-selected'
+
+/** selectedClass の Toggle・ToggleGroup 版。選択中の項目だけに効く */
+export const selectedOnClass =
+  'data-[state=on]:border-selected data-[state=on]:bg-selected data-[state=on]:text-selected-foreground data-[state=on]:hover:bg-selected data-[state=on]:hover:text-selected-foreground'

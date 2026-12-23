@@ -2,6 +2,8 @@ import type { RefObject } from 'react'
 import { CropIcon, FlipHorizontal2Icon, FlipVertical2Icon, RotateCcwIcon, RotateCwIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
+import { selectedOnClass } from '@/lib/styles'
+import { cn } from '@/lib/utils'
 import {
   HistoryButtons,
   IconButton,
@@ -21,7 +23,6 @@ import type { VideoRecipeState } from './useVideoRecipe'
 
 
 interface EditStepProps {
-  index: number
   info: VideoInfo | null
   state: VideoRecipeState
   cropping: boolean
@@ -35,7 +36,6 @@ interface EditStepProps {
 
 /** 編集（取り消し・回転・反転・切り抜き・音声の除去・速さ・字幕）の手順。トリムは下のタイムラインで行う */
 export function EditStep({
-  index,
   info,
   state,
   cropping,
@@ -53,7 +53,7 @@ export function EditStep({
   const size = info ? editedSize(info, recipe) : null
 
   return (
-    <Step index={index} title={t.stepEdit}>
+    <Step icon="edit" title={t.stepEdit}>
       <div className="flex flex-wrap items-center gap-1">
         <HistoryButtons canUndo={state.canUndo} canRedo={state.canRedo} onUndo={state.undo} onRedo={state.redo} />
         <ToolbarDivider />
@@ -93,7 +93,7 @@ export function EditStep({
         <Toggle
           variant="outline"
           size="sm"
-          className="h-7 px-2 text-xs"
+          className={cn('h-7 px-2 text-xs', selectedOnClass)}
           pressed={cropping}
           onPressedChange={onCroppingChange}
           disabled={disabled || !hasVideo}

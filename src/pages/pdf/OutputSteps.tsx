@@ -4,7 +4,7 @@ import { ImageIcon } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { Chip, EstimateBox, EstimateRow, Notice, SmallButton } from '../../components/SidebarParts'
 import { Step, StepHint } from '../../components/Step'
@@ -29,7 +29,7 @@ import {
 } from './output'
 import type { RasterEstimate } from './useRasterEstimate'
 
-const toggleItemClass = cn('h-7 flex-1 px-2.5 text-xs', solidOnClass)
+const toggleItemClass = cn('h-7 flex-1 px-2.5 text-xs', selectedOnClass)
 
 /** 押し直しで選択が外れないよう、空の値は無視する ToggleGroup */
 function Choice<T extends string>({
@@ -189,7 +189,7 @@ export function OutputSteps({
 
   return (
     <>
-      <Step index={3} title={t.stepOutput}>
+      <Step icon="output" title={t.stepOutput}>
         <Choice<PdfOutputKind>
           value={kind}
           label={m.outputKind}
@@ -335,7 +335,7 @@ export function OutputSteps({
         )}
       </Step>
 
-      <Step index={4} title={t.stepEstimate}>
+      <Step icon="estimate" title={t.stepEstimate}>
         {pageCount === 0 ? (
           <p className="text-[11px] leading-normal text-destructive">{m.outputEmpty}</p>
         ) : kind === 'pdf' ? (

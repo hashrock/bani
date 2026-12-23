@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { useReportUnsaved } from '../../app/leaveGuard'
 import { useLocalDrop } from '../../app/useLocalDrop'
@@ -610,7 +610,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
         <SidebarHead />
 
         <div className="sidebar-scroll">
-          <Step index={1} title={t.stepInput}>
+          <Step icon="input" title={t.stepInput}>
             {file ? (
               <div className="flex flex-col gap-2">
                 <SourceName title={file.name}>{file.name}</SourceName>
@@ -648,7 +648,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
 
           {ready && (
             <>
-              <Step index={2} title={t.stepEdit}>
+              <Step icon="edit" title={t.stepEdit}>
                 <div className="flex flex-wrap gap-1">
                   <HistoryButtons
                     canUndo={history.canUndo}
@@ -718,7 +718,7 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                 opening={busy === 'opening'}
                 onOpenInImage={() => void openInImage()}
               />
-              <Step index={5} title={m.stepSplit}>
+              <Step icon="split" title={m.stepSplit}>
                 <ToggleGroup
                   type="single"
                   variant="outline"
@@ -730,10 +730,10 @@ export default function EditPage({ opened, isDragging, onFiles, onReopen, onDirt
                   }}
                   aria-label={m.splitMode}
                 >
-                  <ToggleGroupItem value="ranges" className={cn('h-7 px-2.5 text-xs', solidOnClass)}>
+                  <ToggleGroupItem value="ranges" className={cn('h-7 px-2.5 text-xs', selectedOnClass)}>
                     {m.splitByRanges}
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="each" className={cn('h-7 px-2.5 text-xs', solidOnClass)}>
+                  <ToggleGroupItem value="each" className={cn('h-7 px-2.5 text-xs', selectedOnClass)}>
                     {m.splitEachPage}
                   </ToggleGroupItem>
                 </ToggleGroup>

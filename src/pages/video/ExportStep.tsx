@@ -37,7 +37,6 @@ const AUDIO_LABELS: Record<AudioFormat, string> = {
 }
 
 interface ExportStepProps {
-  index: number
   file: File
   info: VideoInfo | null
   /** 書き出しに使うレシピ（履歴に積まれたもの） */
@@ -49,7 +48,7 @@ interface ExportStepProps {
  * 動画からほかの種類を取り出す書き出し。いまのフレームを静止画に、トリムした区間の音声だけを音声ファイルに。
  * どちらもレシピ（切り抜き・回転・トリム）を反映する。保存は共通の保存（src/core/save.ts）を使う。
  */
-export function ExportStep({ index, file, info, recipe, videoRef }: ExportStepProps) {
+export function ExportStep({ file, info, recipe, videoRef }: ExportStepProps) {
   const { t } = useI18n()
   const m = useLocalMessages(videoMessages)
   const [frameBusy, setFrameBusy] = useState(false)
@@ -112,7 +111,7 @@ export function ExportStep({ index, file, info, recipe, videoRef }: ExportStepPr
   }
 
   return (
-    <Step index={index} title={m.stepMoreExports}>
+    <Step icon="export" title={m.stepMoreExports}>
       <div className="flex flex-col gap-1.5">
         <div className="text-xs font-medium">{m.frameTitle}</div>
         <div className="flex gap-1.5">

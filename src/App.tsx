@@ -206,6 +206,8 @@ function App() {
       {/* 通知は読めるだけの間だけ出して、画面を移ったあとまで残さない */}
       <Toaster
         position="bottom-center"
+        offset={{ bottom: 'var(--toast-bottom)' }}
+        mobileOffset={{ bottom: 'var(--toast-bottom)' }}
         duration={5000}
         closeButton
         toastOptions={{ closeButtonAriaLabel: t.dismiss }}

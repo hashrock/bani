@@ -256,7 +256,7 @@ const FrameCell = memo(function FrameCell({
       className={cn(
         'relative flex w-[88px] shrink-0 cursor-default flex-col items-center gap-1 rounded-md p-1.5 outline-none select-none',
         'focus-visible:ring-3 focus-visible:ring-ring/50',
-        selected ? 'bg-primary/10 ring-2 ring-primary' : 'hover:bg-muted',
+        selected ? 'bg-selected/10 ring-2 ring-selected' : 'hover:bg-muted',
         moving && 'opacity-40'
       )}
     >

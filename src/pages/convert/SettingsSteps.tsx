@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { solidOnClass } from '@/lib/styles'
+import { selectedOnClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 import { PresetPicker } from '../../components/PresetPicker'
 import { LinkButton } from '../../components/SidebarParts'
@@ -61,7 +61,7 @@ function Choices<T extends string>({
           value={option.value}
           size="sm"
           disabled={disabled.includes(option.value)}
-          className={cn(wrap ? 'px-2 text-xs' : 'flex-1 text-xs', solidOnClass)}
+          className={cn(wrap ? 'px-2 text-xs' : 'flex-1 text-xs', selectedOnClass)}
         >
           {option.label}
         </ToggleGroupItem>
@@ -100,11 +100,9 @@ function useUnavailableAudioFormats(): AudioFormat[] {
 
 /** 音声: 形式 → ビットレート（2 手順） */
 export function AudioSteps({
-  startIndex,
   output,
   onChange,
 }: {
-  startIndex: number
   output: AudioOutput
   onChange: (output: AudioOutput) => void
 }) {
@@ -115,7 +113,7 @@ export function AudioSteps({
 
   return (
     <>
-      <Step index={startIndex} title={t.stepFormat}>
+      <Step icon="output" title={t.stepFormat}>
         <PresetPicker kind="audio" scope="convert.audio" value={output} onChange={onChange} />
         <Choices
           label={t.stepFormat}
@@ -129,7 +127,7 @@ export function AudioSteps({
         />
         {unavailable.includes(output.format) && <StepHint>{m.audioUnavailable}</StepHint>}
       </Step>
-      <Step index={startIndex + 1} title={m.stepBitrate}>
+      <Step icon="quality" title={m.stepBitrate}>
         {spec.lossless ? (
           <StepHint>{m.losslessHint}</StepHint>
         ) : (
@@ -178,12 +176,10 @@ function useEncodableImageFormats(): ImageFormat[] | null {
 
 /** 画像: 形式 → 画質 → 大きさ（3 手順） */
 export function ImageSteps({
-  startIndex,
   value,
   onChange,
   hasSvg = false,
 }: {
-  startIndex: number
   value: ImageBatchOutput
   onChange: (value: ImageBatchOutput) => void
   /** 一覧に SVG があるか。あれば「大きさ」に SVG を描く倍率を出す */
@@ -203,7 +199,7 @@ export function ImageSteps({
 
   return (
     <>
-      <Step index={startIndex} title={t.stepFormat}>
+      <Step icon="output" title={t.stepFormat}>
         {/* プリセットは出力設定だけを持つので、長辺の上限（maxSize）はそのまま残す */}
         <PresetPicker
           kind="image"
@@ -219,7 +215,7 @@ export function ImageSteps({
           onChange={(format) => onChange({ ...value, output: { ...output, format } })}
         />
       </Step>
-      <Step index={startIndex + 1} title={t.stepQuality}>
+      <Step icon="quality" title={t.stepQuality}>
         {IMAGE_FORMATS[output.format].lossy ? (
           <div className="flex flex-col gap-2">
             <FieldHead label={t.qualityLabel} value={`${output.quality}%`} />
@@ -246,7 +242,7 @@ export function ImageSteps({
           <StepHint>{m.imageLosslessHint}</StepHint>
         )}
       </Step>
-      <Step index={startIndex + 2} title={m.stepMaxSize}>
+      <Step icon="size" title={m.stepMaxSize}>
         <div className="flex flex-col gap-1">
           <Label htmlFor="convert-image-max-size" className="text-[11px] font-normal text-muted-foreground">
             {m.maxSizeLabel}
@@ -305,11 +301,9 @@ const ENCODING_OPTIONS = (Object.keys(ENCODING_LABEL) as TextEncodingName[]).map
 
 /** テキスト: 文字コード → 改行 → BOM（3 手順） */
 export function TextSteps({
-  startIndex,
   value,
   onChange,
 }: {
-  startIndex: number
   value: TextBatchOutput
   onChange: (value: TextBatchOutput) => void
 }) {
@@ -328,7 +322,7 @@ export function TextSteps({
 
   return (
     <>
-      <Step index={startIndex} title={m.stepEncoding}>
+      <Step icon="encoding" title={m.stepEncoding}>
         <Choices
           label={m.stepEncoding}
           value={value.encoding}
@@ -337,7 +331,7 @@ export function TextSteps({
           wrap
         />
       </Step>
-      <Step index={startIndex + 1} title={m.stepNewline}>
+      <Step icon="newline" title={m.stepNewline}>
         <Choices
           label={m.stepNewline}
           value={value.newline}
@@ -345,7 +339,7 @@ export function TextSteps({
           onChange={(newline) => onChange({ ...value, newline })}
         />
       </Step>
-      <Step index={startIndex + 2} title={m.stepBom}>
+      <Step icon="bom" title={m.stepBom}>
         <Choices label={m.stepBom} value={value.bom} options={boms} onChange={(bom) => onChange({ ...value, bom })} />
         <StepHint>{m.bomHint}</StepHint>
       </Step>
